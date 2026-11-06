@@ -8,9 +8,13 @@ The full contract is `backend/openapi.yaml`. Routes are grouped by module.
 | Profiles | `/profiles`, `/profiles/{id}` |
 | Consents | `/profiles/{id}/consents`, `/profiles/{id}/consents/{purpose}` |
 | Documents | `/profiles/{id}/documents`, `.../upload-intents`, `.../search`, `/documents/{id}/approve`, `/versions`, `/history` |
-| Biomarkers | `/profiles/{id}/observations`, `/biomarkers`, `/biomarkers/{code}/trend`, `/observations/{id}/verify` |
+| Biomarkers | `/profiles/{id}/observations`, `/biomarkers`, `/biomarkers/{code}/trend`, `/biomarkers/by-report` (results grouped under the report they came from, with the lab, date and change since the previous report), `/observations/{id}/verify` |
 | Ask AI | `/profiles/{id}/questions` (returns `{questions: [...]}`), `/mcp` |
-| Command centre | `/profiles/{id}/overview`, `/timeline`, `/history`, `/goals`, `/follow-ups` |
+| Command centre | `/profiles/{id}/overview`, `/timeline`, `/history` (entries carry `source`: user or report; approving a report queues a background scan that adds findings), `/goals`, `/follow-ups` |
+| Agent | `/profiles/{id}/agent/briefing`, `.../briefing/summary`, `.../chat`, `.../wellbeing` (score, habit projections, today's plan) |
+| AI insights | `/profiles/{id}/agent/insights/{research,lifestyle,history,labs,visit}`, `.../insights/uploads`, `.../insights/document/{documentID}`, `.../insights/biomarker/{code}`; each returns `{headline, items[{title, detail, tone}], source: ai or records, ai_available}` |
+| Nearby | `/nearby/news` (local stories by city, then country, then worldwide), `/nearby/places`, `/nearby/alerts` |
+| Prescriptions | `/profiles/{id}/prescriptions`, `.../prescriptions/from-document/{documentID}` (medicines the AI read from a report) |
 | Devices | `/profiles/{id}/devices`, `/device-readings`, `.../lab-comparison` |
 | Knowledge (admin) | `/knowledge/entries`, `/knowledge/research`, `.../approve`, `.../reject` |
 | Research | `/profiles/{id}/investigations`, `.../items`, `.../refresh` |
